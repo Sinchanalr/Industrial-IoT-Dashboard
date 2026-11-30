@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Industrial Guard | Safety Monitoring</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>INDUSTRIAL GUARD</h2>
+                <p>Safety & Machine Intelligence</p>
+            </div>
+
+            <nav>
+                <a href="#overview" class="active">Overview</a>
+                <a href="#environment">Environment</a>
+                <a href="#worker">Worker Safety</a>
+                <a href="#machine">Machine Health</a>
+                <a href="#gas">Gas Monitoring</a>
+                <a href="#fusion">Sensor Fusion</a>
+                <a href="#alerts">Alerts</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#logs">Event Logs</a>
+            </nav>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Simulation Mode
+            </div>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>Industrial Safety Dashboard</h1>
+                    <p>Real-time factory monitoring and machine intelligence</p>
+                </div>
+
+                <div class="header-info">
+                    <span id="current-time">Loading time...</span>
+                    <span class="mode-label">SIMULATION</span>
+                </div>
+            </header>
+
+            <!-- Simulation Controls -->
+<section id="simulation" class="section">
+
+    <h2>Simulation Control Centre</h2>
+    <p>Select a factory condition to test the monitoring system.</p>
+
+    <div class="simulation-controls">
+
+        <label for="scenario-select">Select Test Scenario</label>
+
+        <select id="scenario-select">
+            <option value="random">Automatic Simulation</option>
+            <option value="normal">Normal Factory Operation</option>
+            <option value="gas-worker">Gas Detection + Worker Present</option>
+            <option value="gas-only">Gas Detection Only</option>
+            <option value="machine-risk">High Temperature + Vibration</option>
+        </select>
+
+        <button id="apply-scenario">Apply Scenario</button>
+
+        <p id="scenario-message">
+            Automatic simulation is active.
+        </p>
+
+    </div>
+
+</section>
+
+            <!-- Overview -->
+            <section id="overview" class="section">
+
+                <div class="section-heading">
+                    <h2>System Overview</h2>
+                    <p>Current status of the industrial monitoring system</p>
+                </div>
+
+                <div class="overview-grid">
+
+                    <div class="stat-card">
+                        <p>Temperature</p>
+                        <h3 id="temperature">-- °C</h3>
+                        <span>Environmental sensor</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Humidity</p>
+                        <h3 id="humidity">-- %</h3>
+                        <span>Environmental sensor</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Worker Presence</p>
+                        <h3 id="worker-status">--</h3>
+                        <span>PIR sensor</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Machine Vibration</p>
+                        <h3 id="vibration-status">--</h3>
+                        <span>Vibration sensor</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Gas Status</p>
+                        <h3 id="gas-status">--</h3>
+                        <span>Gas sensor</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Machine Current</p>
+                        <h3 id="current-value">-- A</h3>
+                        <span>Simulated ACS712 input</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Overall Risk</p>
+                        <h3 id="risk-status">--</h3>
+                        <span>Context-aware assessment</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Other Dashboard Sections -->
+            <section id="environment" class="section">
+
+    <h2>Environment Monitoring</h2>
+    <p>Live environmental conditions inside the factory.</p>
+
+    <div class="detail-grid">
+
+        <div class="detail-card">
+            <h3>Temperature</h3>
+            <p id="env-temperature">-- °C</p>
+            <span>DHT11 Sensor</span>
+        </div>
+
+        <div class="detail-card">
+            <h3>Humidity</h3>
+            <p id="env-humidity">-- %</p>
+            <span>DHT11 Sensor</span>
+        </div>
+
+    </div>
+
+</section>
+
+            <section id="worker" class="section">
+                <h2>Worker Safety</h2>
+                <p>Worker presence monitoring will appear here.</p>
+            </section>
+
+            <section id="machine" class="section">
+
+    <h2>Machine Health Monitoring</h2>
+    <p>Monitoring machine vibration and electrical current.</p>
+
+    <div class="detail-grid">
+
+        <div class="detail-card">
+            <h3>Vibration Status</h3>
+            <p id="machine-vibration">--</p>
+            <span>SW-420 Sensor</span>
+        </div>
+
+        <div class="detail-card">
+            <h3>Current Input</h3>
+            <p id="machine-current">-- A</p>
+            <span>Simulated ACS712 input</span>
+        </div>
+
+    </div>
+
+</section>
+
+            <section id="gas" class="section">
+
+    <h2>Gas Monitoring</h2>
+    <p>Monitoring gas sensor detection status.</p>
+
+    <div class="detail-card">
+        <h3>MQ-2 Gas Status</h3>
+        <p id="gas-detail">Waiting for readings...</p>
+        <span>Simulated sensor input</span>
+    </div>
+
+</section>
+
+            <section id="fusion" class="section">
+
+    <h2>Context-Aware Sensor Fusion</h2>
+    <p>Combined analysis of multiple sensor conditions.</p>
+
+    <div class="fusion-panel">
+
+        <h3>Current Risk Assessment</h3>
+
+        <p id="fusion-risk">Waiting for readings...</p>
+
+        <div id="fusion-message">
+            Sensor analysis will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+            <section id="alerts" class="section">
+
+    <h2>Safety Alert Centre</h2>
+    <p>Recent warnings and critical events.</p>
+
+    <div id="alert-list">
+
+        <p>No alerts recorded yet.</p>
+
+    </div>
+
+</section>
+
+            <section id="analytics" class="section">
+
+    <h2>System Analytics</h2>
+    <p>Historical sensor trends and monitoring data.</p>
+
+    <div class="chart-container">
+
+        <h3>Temperature Trend</h3>
+
+        <canvas id="temperatureChart"></canvas>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h3>Humidity Trend</h3>
+
+        <canvas id="humidityChart"></canvas>
+
+    </div>
+
+</section>
+
+            <section id="logs" class="section">
+
+    <h2>Event Logs</h2>
+    <p>Recent sensor updates and system events.</p>
+
+    <div id="event-log">
+
+        <p>System initialized.</p>
+
+    </div>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <!-- Connect JavaScript file -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
